@@ -1,0 +1,87 @@
+# Family Scheduler Configuration
+
+# Domain → category mapping (arrays per category)
+domain_categories:
+  school:
+    - "greenwich.k12.ct.us"
+    - "schoolname.org"
+    - "parentlink.schoolname.org"
+  rsm:
+    - "mathschool.com"
+    - "russianschool.com"
+    - "rsmfoundation.org"
+  fencing:
+    - "timmorehousefencing.com"
+
+# Keyword-based fallback (checked when domain is unmapped; first match wins)
+keyword_categories:
+  school:
+    - "school"
+    - "classroom"
+    - "teacher"
+    - "principal"
+    - "pta"
+    - "dismissal"
+    - "field trip"
+  rsm:
+    - "rsm"
+    - "russian school"
+  fencing:
+    - "fencing"
+    - "foil"
+    - "epee"
+    - "saber"
+    - "bout"
+    - "tournament"
+  birthday:
+    - "birthday"
+    - "party invite"
+    - "celebration"
+    - "bday"
+  doctor:
+    - "appointment"
+    - "pediatric"
+    - "clinic"
+    - "dr."
+    - "doctor"
+    - "medical"
+
+# LLM provider config
+# provider: "anthropic" | "openai" | "openrouter"
+llm:
+  # Optional profile for switching provider+model together.
+  profile: "openrouter_default"
+  max_tokens: 1024
+  timeout_seconds: 60
+  profiles:
+    anthropic_default:
+      provider: "anthropic"
+      model: "claude-sonnet-4-6"
+    openai_default:
+      provider: "openai"
+      model: "gpt-5"
+    openrouter_default:
+      provider: "openrouter"
+      model: "mistralai/ministral-8b-2512"
+    openrouter_fast:
+      provider: "openrouter"
+      model: "mistralai/ministral-8b"
+  providers:
+    anthropic:
+      api_key_env: "ANTHROPIC_API_KEY"
+      default_model: "claude-sonnet-4-6"
+    openai:
+      api_key_env: "OPENAI_API_KEY"
+      default_model: "gpt-5"
+    openrouter:
+      api_key_env: "OPENROUTER_API_KEY"
+      default_model: "qwen/qwen3.5-9b"
+      base_url: "https://openrouter.ai/api/v1"
+      headers:
+        # HTTP-Referer: "https://example.com"
+        # X-OpenRouter-Title: "Family Scheduler"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/family_scheduler.log"
